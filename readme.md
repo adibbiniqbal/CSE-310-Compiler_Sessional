@@ -121,13 +121,6 @@ Upon successful completion of this course, students will be able to:
 
 ---
 
-## Reference
-
-- Alfred V. Aho, Monica S. Lam, Ravi Sethi, Jeffrey D. Ullman,  
-  **Compilers: Principles, Techniques, and Tools (2nd Edition)**  
-  *(The Dragon Book)*.
-
----
 
 ## Repository Structure
 
