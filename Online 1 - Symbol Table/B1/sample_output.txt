@@ -1,0 +1,22 @@
+ScopeTable# 1 created
+ScopeTable# 2 created
+Inserted in ScopeTable# 2 at position 2, 1
+> ERROR in line 4: ’a’ already declared in this scope in line 3
+> Set ’a’ = 5 in ScopeTable# 2
+ScopeTable# 3 created
+Inserted in ScopeTable# 3 at position 2, 1
+> Set ’a’ = 2 in ScopeTable# 3
+’a’ found in ScopeTable# 3 at position 2, 1
+’a’ found in ScopeTable# 3 at position 2, 1
+’a’ found in ScopeTable# 3 at position 2, 1
+> Set ’a’ = 4 in ScopeTable 3
+’a’ found in ScopeTable 3 at position 2, 1
+> ERROR in line 11: ’b’ not found in any of the ScopeTables
+’a’ found in ScopeTable 3 at position 2, 1
+’a’ found in ScopeTable 3 at position 2, 1
+> ERROR in line 12: ’b’ not found in any of the ScopeTables
+> ERROR in line 13: ’c’ not found in any of the ScopeTables
+> 4
+ScopeTable 3 removed
+> 5
+ScopeTable 2 removed
