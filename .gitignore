@@ -2,3 +2,6 @@
 **/*.dSYM/
 **/input.txt
 **/output.txt
+**/lex.yy.c
+**/log.txt
+**/token.txt
