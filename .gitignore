@@ -5,3 +5,4 @@
 **/lex.yy.c
 **/log.txt
 **/token.txt
+**/.antlr
