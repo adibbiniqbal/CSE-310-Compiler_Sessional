@@ -88,10 +88,10 @@ void csubset_2205131ParserInitialize() {
   	11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,
   	11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,
   	11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,3,11,219,8,11,1,12,1,
-  	12,1,12,1,12,1,12,3,12,226,8,12,1,13,1,13,1,13,1,13,1,13,1,13,3,13,234,
-  	8,13,1,14,1,14,1,14,1,14,1,14,3,14,241,8,14,1,15,1,15,1,15,1,15,1,15,
-  	3,15,248,8,15,1,16,1,16,1,16,1,16,1,16,3,16,255,8,16,1,17,1,17,1,17,1,
-  	17,1,17,1,17,1,17,1,17,1,17,1,17,5,17,267,8,17,10,17,12,17,270,9,17,1,
+  	12,1,12,1,12,1,12,1,12,1,12,1,12,1,12,3,12,230,8,12,1,13,1,13,1,13,1,
+  	13,1,13,1,13,3,13,238,8,13,1,14,1,14,1,14,1,14,1,14,3,14,245,8,14,1,15,
+  	1,15,1,15,1,15,1,15,3,15,252,8,15,1,16,1,16,1,16,1,16,1,16,3,16,259,8,
+  	16,1,17,1,17,1,17,1,17,1,17,1,17,5,17,267,8,17,10,17,12,17,270,9,17,1,
   	18,1,18,1,18,1,18,1,18,1,18,5,18,278,8,18,10,18,12,18,281,9,18,1,19,1,
   	19,1,19,1,19,1,19,3,19,288,8,19,1,20,1,20,1,20,1,20,1,20,1,20,1,20,1,
   	20,1,20,1,20,1,20,1,20,1,20,1,20,1,20,1,20,1,20,1,20,3,20,308,8,20,1,
@@ -100,8 +100,8 @@ void csubset_2205131ParserInitialize() {
   	16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,0,0,347,0,46,1,0,0,0,2,48,
   	1,0,0,0,4,61,1,0,0,0,6,76,1,0,0,0,8,91,1,0,0,0,10,101,1,0,0,0,12,127,
   	1,0,0,0,14,129,1,0,0,0,16,136,1,0,0,0,18,147,1,0,0,0,20,168,1,0,0,0,22,
-  	218,1,0,0,0,24,225,1,0,0,0,26,233,1,0,0,0,28,240,1,0,0,0,30,247,1,0,0,
-  	0,32,254,1,0,0,0,34,256,1,0,0,0,36,271,1,0,0,0,38,287,1,0,0,0,40,307,
+  	218,1,0,0,0,24,229,1,0,0,0,26,237,1,0,0,0,28,244,1,0,0,0,30,251,1,0,0,
+  	0,32,258,1,0,0,0,34,260,1,0,0,0,36,271,1,0,0,0,38,287,1,0,0,0,40,307,
   	1,0,0,0,42,311,1,0,0,0,44,313,1,0,0,0,46,47,3,2,1,0,47,1,1,0,0,0,48,49,
   	6,1,-1,0,49,50,3,4,2,0,50,55,1,0,0,0,51,52,10,2,0,0,52,54,3,4,2,0,53,
   	51,1,0,0,0,54,57,1,0,0,0,55,53,1,0,0,0,55,56,1,0,0,0,56,3,1,0,0,0,57,
@@ -148,21 +148,21 @@ void csubset_2205131ParserInitialize() {
   	213,219,5,20,0,0,214,215,5,10,0,0,215,216,3,28,14,0,216,217,5,20,0,0,
   	217,219,1,0,0,0,218,178,1,0,0,0,218,179,1,0,0,0,218,180,1,0,0,0,218,181,
   	1,0,0,0,218,189,1,0,0,0,218,195,1,0,0,0,218,203,1,0,0,0,218,209,1,0,0,
-  	0,218,214,1,0,0,0,219,23,1,0,0,0,220,226,5,20,0,0,221,222,3,28,14,0,222,
-  	223,5,20,0,0,223,226,1,0,0,0,224,226,3,28,14,0,225,220,1,0,0,0,225,221,
-  	1,0,0,0,225,224,1,0,0,0,226,25,1,0,0,0,227,234,5,30,0,0,228,229,5,30,
-  	0,0,229,230,5,18,0,0,230,231,3,28,14,0,231,232,5,19,0,0,232,234,1,0,0,
-  	0,233,227,1,0,0,0,233,228,1,0,0,0,234,27,1,0,0,0,235,241,3,30,15,0,236,
-  	237,3,26,13,0,237,238,5,29,0,0,238,239,3,30,15,0,239,241,1,0,0,0,240,
-  	235,1,0,0,0,240,236,1,0,0,0,241,29,1,0,0,0,242,248,3,32,16,0,243,244,
-  	3,32,16,0,244,245,5,28,0,0,245,246,3,32,16,0,246,248,1,0,0,0,247,242,
-  	1,0,0,0,247,243,1,0,0,0,248,31,1,0,0,0,249,255,3,34,17,0,250,251,3,34,
-  	17,0,251,252,5,27,0,0,252,253,3,34,17,0,253,255,1,0,0,0,254,249,1,0,0,
-  	0,254,250,1,0,0,0,255,33,1,0,0,0,256,257,6,17,-1,0,257,258,3,36,18,0,
-  	258,268,1,0,0,0,259,260,10,2,0,0,260,261,5,22,0,0,261,267,3,36,18,0,262,
-  	263,10,1,0,0,263,264,5,22,0,0,264,265,5,29,0,0,265,267,3,36,18,0,266,
-  	259,1,0,0,0,266,262,1,0,0,0,267,270,1,0,0,0,268,266,1,0,0,0,268,269,1,
-  	0,0,0,269,35,1,0,0,0,270,268,1,0,0,0,271,272,6,18,-1,0,272,273,3,38,19,
+  	0,218,214,1,0,0,0,219,23,1,0,0,0,220,230,5,20,0,0,221,222,3,28,14,0,222,
+  	223,5,20,0,0,223,230,1,0,0,0,224,230,3,28,14,0,225,226,3,28,14,0,226,
+  	227,5,22,0,0,227,228,5,29,0,0,228,230,1,0,0,0,229,220,1,0,0,0,229,221,
+  	1,0,0,0,229,224,1,0,0,0,229,225,1,0,0,0,230,25,1,0,0,0,231,238,5,30,0,
+  	0,232,233,5,30,0,0,233,234,5,18,0,0,234,235,3,28,14,0,235,236,5,19,0,
+  	0,236,238,1,0,0,0,237,231,1,0,0,0,237,232,1,0,0,0,238,27,1,0,0,0,239,
+  	245,3,30,15,0,240,241,3,26,13,0,241,242,5,29,0,0,242,243,3,30,15,0,243,
+  	245,1,0,0,0,244,239,1,0,0,0,244,240,1,0,0,0,245,29,1,0,0,0,246,252,3,
+  	32,16,0,247,248,3,32,16,0,248,249,5,28,0,0,249,250,3,32,16,0,250,252,
+  	1,0,0,0,251,246,1,0,0,0,251,247,1,0,0,0,252,31,1,0,0,0,253,259,3,34,17,
+  	0,254,255,3,34,17,0,255,256,5,27,0,0,256,257,3,34,17,0,257,259,1,0,0,
+  	0,258,253,1,0,0,0,258,254,1,0,0,0,259,33,1,0,0,0,260,261,6,17,-1,0,261,
+  	262,3,36,18,0,262,268,1,0,0,0,263,264,10,1,0,0,264,265,5,22,0,0,265,267,
+  	3,36,18,0,266,263,1,0,0,0,267,270,1,0,0,0,268,266,1,0,0,0,268,269,1,0,
+  	0,0,269,35,1,0,0,0,270,268,1,0,0,0,271,272,6,18,-1,0,272,273,3,38,19,
   	0,273,279,1,0,0,0,274,275,10,1,0,0,275,276,5,23,0,0,276,278,3,38,19,0,
   	277,274,1,0,0,0,278,281,1,0,0,0,279,277,1,0,0,0,279,280,1,0,0,0,280,37,
   	1,0,0,0,281,279,1,0,0,0,282,283,5,22,0,0,283,288,3,38,19,0,284,285,5,
@@ -177,9 +177,9 @@ void csubset_2205131ParserInitialize() {
   	312,1,0,0,0,311,309,1,0,0,0,311,310,1,0,0,0,312,43,1,0,0,0,313,314,6,
   	22,-1,0,314,315,3,30,15,0,315,321,1,0,0,0,316,317,10,2,0,0,317,318,5,
   	21,0,0,318,320,3,30,15,0,319,316,1,0,0,0,320,323,1,0,0,0,321,319,1,0,
-  	0,0,321,322,1,0,0,0,322,45,1,0,0,0,323,321,1,0,0,0,26,55,61,76,91,101,
-  	116,118,127,136,147,163,165,175,218,225,233,240,247,254,266,268,279,287,
-  	307,311,321
+  	0,0,321,322,1,0,0,0,322,45,1,0,0,0,323,321,1,0,0,0,25,55,61,76,91,101,
+  	116,118,127,136,147,163,165,175,218,229,237,244,251,258,268,279,287,307,
+  	311,321
   };
   staticData->serializedATN = antlr4::atn::SerializedATNView(serializedATNSegment, sizeof(serializedATNSegment) / sizeof(serializedATNSegment[0]));
 
@@ -2233,6 +2233,29 @@ std::any CSubset_2205131Parser::ExpressionStatementEmptyContext::accept(tree::Pa
   else
     return visitor->visitChildren(this);
 }
+//----------------- SimpleExpressionErrAddAssignContext ------------------------------------------------------------------
+
+CSubset_2205131Parser::ExpressionContext* CSubset_2205131Parser::SimpleExpressionErrAddAssignContext::expression() {
+  return getRuleContext<CSubset_2205131Parser::ExpressionContext>(0);
+}
+
+tree::TerminalNode* CSubset_2205131Parser::SimpleExpressionErrAddAssignContext::ADDOP() {
+  return getToken(CSubset_2205131Parser::ADDOP, 0);
+}
+
+tree::TerminalNode* CSubset_2205131Parser::SimpleExpressionErrAddAssignContext::ASSIGNOP() {
+  return getToken(CSubset_2205131Parser::ASSIGNOP, 0);
+}
+
+CSubset_2205131Parser::SimpleExpressionErrAddAssignContext::SimpleExpressionErrAddAssignContext(Expression_statementContext *ctx) { copyFrom(ctx); }
+
+
+std::any CSubset_2205131Parser::SimpleExpressionErrAddAssignContext::accept(tree::ParseTreeVisitor *visitor) {
+  if (auto parserVisitor = dynamic_cast<CSubset_2205131Visitor*>(visitor))
+    return parserVisitor->visitSimpleExpressionErrAddAssign(this);
+  else
+    return visitor->visitChildren(this);
+}
 //----------------- ExpressionStatementContext ------------------------------------------------------------------
 
 CSubset_2205131Parser::ExpressionContext* CSubset_2205131Parser::ExpressionStatementContext::expression() {
@@ -2279,7 +2302,7 @@ CSubset_2205131Parser::Expression_statementContext* CSubset_2205131Parser::expre
     exitRule();
   });
   try {
-    setState(225);
+    setState(229);
     _errHandler->sync(this);
     switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 14, _ctx)) {
     case 1: {
@@ -2305,6 +2328,18 @@ CSubset_2205131Parser::Expression_statementContext* CSubset_2205131Parser::expre
       enterOuterAlt(_localctx, 3);
       setState(224);
       expression();
+      break;
+    }
+
+    case 4: {
+      _localctx = _tracker.createInstance<CSubset_2205131Parser::SimpleExpressionErrAddAssignContext>(_localctx);
+      enterOuterAlt(_localctx, 4);
+      setState(225);
+      expression();
+      setState(226);
+      match(CSubset_2205131Parser::ADDOP);
+      setState(227);
+      match(CSubset_2205131Parser::ASSIGNOP);
       break;
     }
 
@@ -2391,13 +2426,13 @@ CSubset_2205131Parser::VariableContext* CSubset_2205131Parser::variable() {
     exitRule();
   });
   try {
-    setState(233);
+    setState(237);
     _errHandler->sync(this);
     switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 15, _ctx)) {
     case 1: {
       _localctx = _tracker.createInstance<CSubset_2205131Parser::VariableIDContext>(_localctx);
       enterOuterAlt(_localctx, 1);
-      setState(227);
+      setState(231);
       match(CSubset_2205131Parser::ID);
       break;
     }
@@ -2405,13 +2440,13 @@ CSubset_2205131Parser::VariableContext* CSubset_2205131Parser::variable() {
     case 2: {
       _localctx = _tracker.createInstance<CSubset_2205131Parser::VariableArrayContext>(_localctx);
       enterOuterAlt(_localctx, 2);
-      setState(228);
+      setState(232);
       match(CSubset_2205131Parser::ID);
-      setState(229);
+      setState(233);
       match(CSubset_2205131Parser::LTHIRD);
-      setState(230);
+      setState(234);
       expression();
-      setState(231);
+      setState(235);
       match(CSubset_2205131Parser::RTHIRD);
       break;
     }
@@ -2495,13 +2530,13 @@ CSubset_2205131Parser::ExpressionContext* CSubset_2205131Parser::expression() {
     exitRule();
   });
   try {
-    setState(240);
+    setState(244);
     _errHandler->sync(this);
     switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 16, _ctx)) {
     case 1: {
       _localctx = _tracker.createInstance<CSubset_2205131Parser::ExpressionLogicContext>(_localctx);
       enterOuterAlt(_localctx, 1);
-      setState(235);
+      setState(239);
       logic_expression();
       break;
     }
@@ -2509,11 +2544,11 @@ CSubset_2205131Parser::ExpressionContext* CSubset_2205131Parser::expression() {
     case 2: {
       _localctx = _tracker.createInstance<CSubset_2205131Parser::ExpressionAssignmentContext>(_localctx);
       enterOuterAlt(_localctx, 2);
-      setState(236);
+      setState(240);
       variable();
-      setState(237);
+      setState(241);
       match(CSubset_2205131Parser::ASSIGNOP);
-      setState(238);
+      setState(242);
       logic_expression();
       break;
     }
@@ -2597,13 +2632,13 @@ CSubset_2205131Parser::Logic_expressionContext* CSubset_2205131Parser::logic_exp
     exitRule();
   });
   try {
-    setState(247);
+    setState(251);
     _errHandler->sync(this);
     switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 17, _ctx)) {
     case 1: {
       _localctx = _tracker.createInstance<CSubset_2205131Parser::LogicExpressionRelContext>(_localctx);
       enterOuterAlt(_localctx, 1);
-      setState(242);
+      setState(246);
       rel_expression();
       break;
     }
@@ -2611,11 +2646,11 @@ CSubset_2205131Parser::Logic_expressionContext* CSubset_2205131Parser::logic_exp
     case 2: {
       _localctx = _tracker.createInstance<CSubset_2205131Parser::LogicExpressionLogicContext>(_localctx);
       enterOuterAlt(_localctx, 2);
-      setState(243);
+      setState(247);
       rel_expression();
-      setState(244);
+      setState(248);
       match(CSubset_2205131Parser::LOGICOP);
-      setState(245);
+      setState(249);
       rel_expression();
       break;
     }
@@ -2699,13 +2734,13 @@ CSubset_2205131Parser::Rel_expressionContext* CSubset_2205131Parser::rel_express
     exitRule();
   });
   try {
-    setState(254);
+    setState(258);
     _errHandler->sync(this);
     switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 18, _ctx)) {
     case 1: {
       _localctx = _tracker.createInstance<CSubset_2205131Parser::RelExpressionSimpleContext>(_localctx);
       enterOuterAlt(_localctx, 1);
-      setState(249);
+      setState(253);
       simple_expression(0);
       break;
     }
@@ -2713,11 +2748,11 @@ CSubset_2205131Parser::Rel_expressionContext* CSubset_2205131Parser::rel_express
     case 2: {
       _localctx = _tracker.createInstance<CSubset_2205131Parser::RelExpressionRelationalContext>(_localctx);
       enterOuterAlt(_localctx, 2);
-      setState(250);
+      setState(254);
       simple_expression(0);
-      setState(251);
+      setState(255);
       match(CSubset_2205131Parser::RELOP);
-      setState(252);
+      setState(256);
       simple_expression(0);
       break;
     }
@@ -2751,33 +2786,6 @@ void CSubset_2205131Parser::Simple_expressionContext::copyFrom(Simple_expression
   ParserRuleContext::copyFrom(ctx);
 }
 
-//----------------- SimpleExpressionErrAddAssignContext ------------------------------------------------------------------
-
-CSubset_2205131Parser::Simple_expressionContext* CSubset_2205131Parser::SimpleExpressionErrAddAssignContext::simple_expression() {
-  return getRuleContext<CSubset_2205131Parser::Simple_expressionContext>(0);
-}
-
-tree::TerminalNode* CSubset_2205131Parser::SimpleExpressionErrAddAssignContext::ADDOP() {
-  return getToken(CSubset_2205131Parser::ADDOP, 0);
-}
-
-tree::TerminalNode* CSubset_2205131Parser::SimpleExpressionErrAddAssignContext::ASSIGNOP() {
-  return getToken(CSubset_2205131Parser::ASSIGNOP, 0);
-}
-
-CSubset_2205131Parser::TermContext* CSubset_2205131Parser::SimpleExpressionErrAddAssignContext::term() {
-  return getRuleContext<CSubset_2205131Parser::TermContext>(0);
-}
-
-CSubset_2205131Parser::SimpleExpressionErrAddAssignContext::SimpleExpressionErrAddAssignContext(Simple_expressionContext *ctx) { copyFrom(ctx); }
-
-
-std::any CSubset_2205131Parser::SimpleExpressionErrAddAssignContext::accept(tree::ParseTreeVisitor *visitor) {
-  if (auto parserVisitor = dynamic_cast<CSubset_2205131Visitor*>(visitor))
-    return parserVisitor->visitSimpleExpressionErrAddAssign(this);
-  else
-    return visitor->visitChildren(this);
-}
 //----------------- SimpleExpressionTermContext ------------------------------------------------------------------
 
 CSubset_2205131Parser::TermContext* CSubset_2205131Parser::SimpleExpressionTermContext::term() {
@@ -2846,57 +2854,31 @@ CSubset_2205131Parser::Simple_expressionContext* CSubset_2205131Parser::simple_e
     _ctx = _localctx;
     previousContext = _localctx;
 
-    setState(257);
+    setState(261);
     term(0);
     _ctx->stop = _input->LT(-1);
     setState(268);
     _errHandler->sync(this);
-    alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 20, _ctx);
+    alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 19, _ctx);
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty())
           triggerExitRuleEvent();
         previousContext = _localctx;
-        setState(266);
-        _errHandler->sync(this);
-        switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 19, _ctx)) {
-        case 1: {
-          auto newContext = _tracker.createInstance<SimpleExpressionAddContext>(_tracker.createInstance<Simple_expressionContext>(parentContext, parentState));
-          _localctx = newContext;
-          pushNewRecursionContext(newContext, startState, RuleSimple_expression);
-          setState(259);
+        auto newContext = _tracker.createInstance<SimpleExpressionAddContext>(_tracker.createInstance<Simple_expressionContext>(parentContext, parentState));
+        _localctx = newContext;
+        pushNewRecursionContext(newContext, startState, RuleSimple_expression);
+        setState(263);
 
-          if (!(precpred(_ctx, 2))) throw FailedPredicateException(this, "precpred(_ctx, 2)");
-          setState(260);
-          match(CSubset_2205131Parser::ADDOP);
-          setState(261);
-          term(0);
-          break;
-        }
-
-        case 2: {
-          auto newContext = _tracker.createInstance<SimpleExpressionErrAddAssignContext>(_tracker.createInstance<Simple_expressionContext>(parentContext, parentState));
-          _localctx = newContext;
-          pushNewRecursionContext(newContext, startState, RuleSimple_expression);
-          setState(262);
-
-          if (!(precpred(_ctx, 1))) throw FailedPredicateException(this, "precpred(_ctx, 1)");
-          setState(263);
-          match(CSubset_2205131Parser::ADDOP);
-          setState(264);
-          match(CSubset_2205131Parser::ASSIGNOP);
-          setState(265);
-          term(0);
-          break;
-        }
-
-        default:
-          break;
-        } 
+        if (!(precpred(_ctx, 1))) throw FailedPredicateException(this, "precpred(_ctx, 1)");
+        setState(264);
+        match(CSubset_2205131Parser::ADDOP);
+        setState(265);
+        term(0); 
       }
       setState(270);
       _errHandler->sync(this);
-      alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 20, _ctx);
+      alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 19, _ctx);
     }
   }
   catch (RecognitionException &e) {
@@ -2995,7 +2977,7 @@ CSubset_2205131Parser::TermContext* CSubset_2205131Parser::term(int precedence) 
     _ctx->stop = _input->LT(-1);
     setState(279);
     _errHandler->sync(this);
-    alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 21, _ctx);
+    alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 20, _ctx);
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty())
@@ -3014,7 +2996,7 @@ CSubset_2205131Parser::TermContext* CSubset_2205131Parser::term(int precedence) 
       }
       setState(281);
       _errHandler->sync(this);
-      alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 21, _ctx);
+      alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 20, _ctx);
     }
   }
   catch (RecognitionException &e) {
@@ -3315,7 +3297,7 @@ CSubset_2205131Parser::FactorContext* CSubset_2205131Parser::factor() {
   try {
     setState(307);
     _errHandler->sync(this);
-    switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 23, _ctx)) {
+    switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 22, _ctx)) {
     case 1: {
       _localctx = _tracker.createInstance<CSubset_2205131Parser::FactorVariableContext>(_localctx);
       enterOuterAlt(_localctx, 1);
@@ -3578,7 +3560,7 @@ CSubset_2205131Parser::ArgumentsContext* CSubset_2205131Parser::arguments(int pr
     _ctx->stop = _input->LT(-1);
     setState(321);
     _errHandler->sync(this);
-    alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 25, _ctx);
+    alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 24, _ctx);
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty())
@@ -3597,7 +3579,7 @@ CSubset_2205131Parser::ArgumentsContext* CSubset_2205131Parser::arguments(int pr
       }
       setState(323);
       _errHandler->sync(this);
-      alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 25, _ctx);
+      alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 24, _ctx);
     }
   }
   catch (RecognitionException &e) {
@@ -3670,8 +3652,7 @@ bool CSubset_2205131Parser::statementsSempred(StatementsContext *_localctx, size
 
 bool CSubset_2205131Parser::simple_expressionSempred(Simple_expressionContext *_localctx, size_t predicateIndex) {
   switch (predicateIndex) {
-    case 8: return precpred(_ctx, 2);
-    case 9: return precpred(_ctx, 1);
+    case 8: return precpred(_ctx, 1);
 
   default:
     break;
@@ -3681,7 +3662,7 @@ bool CSubset_2205131Parser::simple_expressionSempred(Simple_expressionContext *_
 
 bool CSubset_2205131Parser::termSempred(TermContext *_localctx, size_t predicateIndex) {
   switch (predicateIndex) {
-    case 10: return precpred(_ctx, 1);
+    case 9: return precpred(_ctx, 1);
 
   default:
     break;
@@ -3691,7 +3672,7 @@ bool CSubset_2205131Parser::termSempred(TermContext *_localctx, size_t predicate
 
 bool CSubset_2205131Parser::argumentsSempred(ArgumentsContext *_localctx, size_t predicateIndex) {
   switch (predicateIndex) {
-    case 11: return precpred(_ctx, 2);
+    case 10: return precpred(_ctx, 2);
 
   default:
     break;

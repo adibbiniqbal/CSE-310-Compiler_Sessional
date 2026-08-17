@@ -103,6 +103,8 @@ public:
 
     virtual std::any visitExpressionStatementErrNoSemicolon(CSubset_2205131Parser::ExpressionStatementErrNoSemicolonContext *context) = 0;
 
+    virtual std::any visitSimpleExpressionErrAddAssign(CSubset_2205131Parser::SimpleExpressionErrAddAssignContext *context) = 0;
+
     virtual std::any visitVariableID(CSubset_2205131Parser::VariableIDContext *context) = 0;
 
     virtual std::any visitVariableArray(CSubset_2205131Parser::VariableArrayContext *context) = 0;
@@ -118,8 +120,6 @@ public:
     virtual std::any visitRelExpressionSimple(CSubset_2205131Parser::RelExpressionSimpleContext *context) = 0;
 
     virtual std::any visitRelExpressionRelational(CSubset_2205131Parser::RelExpressionRelationalContext *context) = 0;
-
-    virtual std::any visitSimpleExpressionErrAddAssign(CSubset_2205131Parser::SimpleExpressionErrAddAssignContext *context) = 0;
 
     virtual std::any visitSimpleExpressionTerm(CSubset_2205131Parser::SimpleExpressionTermContext *context) = 0;
 

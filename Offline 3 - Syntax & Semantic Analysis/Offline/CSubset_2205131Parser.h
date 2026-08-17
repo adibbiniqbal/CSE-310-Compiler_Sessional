@@ -690,6 +690,17 @@ public:
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
   };
 
+  class  SimpleExpressionErrAddAssignContext : public Expression_statementContext {
+  public:
+    SimpleExpressionErrAddAssignContext(Expression_statementContext *ctx);
+
+    ExpressionContext *expression();
+    antlr4::tree::TerminalNode *ADDOP();
+    antlr4::tree::TerminalNode *ASSIGNOP();
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+  };
+
   class  ExpressionStatementContext : public Expression_statementContext {
   public:
     ExpressionStatementContext(Expression_statementContext *ctx);
@@ -863,18 +874,6 @@ public:
     virtual size_t getRuleIndex() const override;
 
    
-  };
-
-  class  SimpleExpressionErrAddAssignContext : public Simple_expressionContext {
-  public:
-    SimpleExpressionErrAddAssignContext(Simple_expressionContext *ctx);
-
-    Simple_expressionContext *simple_expression();
-    antlr4::tree::TerminalNode *ADDOP();
-    antlr4::tree::TerminalNode *ASSIGNOP();
-    TermContext *term();
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
   };
 
   class  SimpleExpressionTermContext : public Simple_expressionContext {

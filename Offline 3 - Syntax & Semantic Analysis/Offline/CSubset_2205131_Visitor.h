@@ -19,11 +19,7 @@ struct ExprResult
     std::vector<ExprResult> args;
 };
 
-static std::string normalizeType(std::string type)
-{
-    std::transform(type.begin(), type.end(), type.begin(), ::tolower);
-    return type;
-}
+
 
 class CSubsetVisitor : public CSubset_2205131BaseVisitor
 {
@@ -40,7 +36,6 @@ public:
     CSubsetVisitor(const std::string &logPath, const std::string &errorPath);
     ~CSubsetVisitor();
 
-    int getErrorCount() const;
 
     virtual std::any visitStart(CSubset_2205131Parser::StartContext *ctx) override;
     virtual std::any visitProgramRecursive(CSubset_2205131Parser::ProgramRecursiveContext *ctx) override;

@@ -66,7 +66,8 @@ statement:
 expression_statement:
 	SEMICOLON				# ExpressionStatementEmpty
 	| expression SEMICOLON	# ExpressionStatement
-	| expression			# ExpressionStatementErrNoSemicolon;
+	| expression			# ExpressionStatementErrNoSemicolon
+    | expression ADDOP ASSIGNOP # SimpleExpressionErrAddAssign;
 
 variable:
 	ID								# VariableID
@@ -86,8 +87,8 @@ rel_expression:
 
 simple_expression:
 	term									# SimpleExpressionTerm
-	| simple_expression ADDOP term			# SimpleExpressionAdd
-	| simple_expression ADDOP ASSIGNOP term	# SimpleExpressionErrAddAssign;
+	| simple_expression ADDOP term			# SimpleExpressionAdd;
+	
 
 term:
 	unary_expression				# TermUnary
