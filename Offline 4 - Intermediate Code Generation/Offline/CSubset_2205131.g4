@@ -3,14 +3,28 @@ import Lexer_2205131;
 
 start: program;
 
-program: program unit # ProgramRecursive | unit # ProgramUnit;
+program:
+    program unit    # ProgramRecursive
+    | unit          # ProgramUnit;
 
 unit:
 	var_declaration		# UnitVarDeclaration
+	| func_declaration	# UnitFuncDeclaration
 	| func_definition	# UnitFuncDefinition;
 
+func_declaration:
+	type_specifier ID LPAREN parameter_list RPAREN SEMICOLON	# FuncDeclarationWithParams
+	| type_specifier ID LPAREN RPAREN SEMICOLON					# FuncDeclarationNoParams;
+
 func_definition:
-	type_specifier ID LPAREN RPAREN compound_statement # FuncDefinitionNoParams;
+	type_specifier ID LPAREN parameter_list RPAREN compound_statement	# FuncDefinitionWithParams
+	| type_specifier ID LPAREN RPAREN compound_statement				# FuncDefinitionNoParams;
+
+parameter_list:
+	parameter_list COMMA type_specifier ID		# ParameterListWithID
+	| parameter_list COMMA type_specifier		# ParameterListWithoutID
+	| type_specifier ID							# ParameterWithID
+	| type_specifier							# ParameterWithoutID;
 
 compound_statement:
 	LCURL statements RCURL	# CompoundWithStatements
@@ -19,28 +33,39 @@ compound_statement:
 var_declaration:
 	type_specifier declaration_list SEMICOLON # VariableDeclaration;
 
-type_specifier: INT # TypeInt | VOID # TypeVoid;
+type_specifier:
+	INT		# TypeInt
+	| FLOAT	# TypeFloat
+	| VOID	# TypeVoid;
 
 declaration_list:
-	declaration_list COMMA ID	# DeclarationListID
-	| ID						# DeclarationID;
+	declaration_list COMMA ID							# DeclarationListID
+	| declaration_list COMMA ID LTHIRD CONST_INT RTHIRD	# DeclarationListArray
+	| ID												# DeclarationID
+	| ID LTHIRD CONST_INT RTHIRD						# DeclarationArray;
 
 statements:
 	statement				# StatementsSingle
 	| statements statement	# StatementsMultiple;
 
 statement:
-	var_declaration							# StatementVarDeclaration
-	| expression_statement					# StatementExpression
-	| compound_statement					# StatementCompound
-	| PRINTLN LPAREN ID RPAREN SEMICOLON	# StatementPrintln
-	| RETURN expression SEMICOLON			# StatementReturn;
+	var_declaration																		# StatementVarDeclaration
+	| expression_statement																# StatementExpression
+	| compound_statement																# StatementCompound
+	| FOR LPAREN expression_statement expression_statement expression RPAREN statement	# StatementFor
+	| IF LPAREN expression RPAREN statement												# StatementIf
+	| IF LPAREN expression RPAREN statement ELSE statement								# StatementIfElse
+	| WHILE LPAREN expression RPAREN statement											# StatementWhile
+	| PRINTLN LPAREN ID RPAREN SEMICOLON												# StatementPrintln
+	| RETURN expression SEMICOLON														# StatementReturn;
 
 expression_statement:
 	SEMICOLON				# ExpressionStatementEmpty
 	| expression SEMICOLON	# ExpressionStatement;
 
-variable: ID # VariableID;
+variable:
+	ID								# VariableID
+	| ID LTHIRD expression RTHIRD	# VariableArray;
 
 expression:
 	logic_expression						# ExpressionLogic
@@ -55,8 +80,8 @@ rel_expression:
 	| simple_expression RELOP simple_expression	# RelExpressionRelational;
 
 simple_expression:
-	term							# SimpleExpressionTerm
-	| simple_expression ADDOP term	# SimpleExpressionAdd;
+	term									# SimpleExpressionTerm
+	| simple_expression ADDOP term			# SimpleExpressionAdd;
 
 term:
 	unary_expression				# TermUnary
@@ -68,9 +93,18 @@ unary_expression:
 	| factor				# UnaryFactor;
 
 factor:
-	variable					# FactorVariable
-	| LPAREN expression RPAREN	# FactorParenthesized
-	| CONST_INT					# FactorInt
-	| CONST_FLOAT				# FactorFloat
-	| variable INCOP			# FactorIncrement
-	| variable DECOP			# FactorDecrement;
+	variable							# FactorVariable
+	| ID LPAREN argument_list RPAREN	# FactorFunctionCall
+	| LPAREN expression RPAREN			# FactorParenthesized
+	| CONST_INT							# FactorInt
+	| CONST_FLOAT						# FactorFloat
+	| variable INCOP					# FactorIncrement
+	| variable DECOP					# FactorDecrement;
+
+argument_list:
+    arguments   # ArgumentList
+    |           # ArgumentListEmpty;
+
+arguments:
+	arguments COMMA logic_expression	# ArgumentsMultiple
+	| logic_expression					# ArgumentsSingle;

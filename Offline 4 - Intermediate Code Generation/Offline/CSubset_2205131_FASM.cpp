@@ -1,7 +1,7 @@
 #include "CSubset_2205131_FASM.h"
 
 FASMCodeGenerator::FASMCodeGenerator(const std::string &outFilename, const std::string &optFilename, unsigned int buckets)
-    : symbolTable(buckets), insideFunction(false), executableSegmentEmitted(false), printLibraryUsed(false), nextLocalOffset(-4), labelCounter(1)
+    : symbolTable(buckets), insideFunction(false), printLibraryUsed(false), nextLocalOffset(-4), nextParamOffset(8), labelCounter(1)
 {
     codeStream.open(outFilename);
     optStream.open(optFilename);
@@ -19,39 +19,27 @@ FASMCodeGenerator::~FASMCodeGenerator()
         optStream.close();
 }
 
-std::string FASMCodeGenerator::newLabel()
+// Phase 1
+
+std::any FASMCodeGenerator::visitStart(
+    CSubset_2205131Parser::StartContext *ctx)
 {
-    return ".L" + std::to_string(labelCounter++);
+    std::vector<CSubset_2205131Parser::UnitContext *> globalUnits;
+    std::vector<CSubset_2205131Parser::UnitContext *> functionUnits;
+
+    collectUnits(ctx->program(), globalUnits, functionUnits);
+
+    for (auto u : globalUnits)
+        visit(u);
+
+    codeStream << "segment readable executable\n";
+
+    for (auto u : functionUnits)
+        visit(u);
+
+    return std::any();
 }
 
-void FASMCodeGenerator::emitStatementLabel()
-{
-    codeStream << newLabel() << ":\n";
-}
-
-std::string FASMCodeGenerator::operandFor(const std::string &varName)
-{
-    SymbolInfo* sym = symbolTable.lookUp(varName);
-    if (sym != nullptr)
-    {
-        if (sym->getIsGlobal())
-        {
-            return "[" + varName + "]";
-        }
-        else
-        {
-            return "[EBP" + std::to_string(sym->getStackOffset()) + "]";
-        }
-    }
-    return "[" + varName + "]";
-}
-
-std::any FASMCodeGenerator::visitStart(CSubset_2205131Parser::StartContext *ctx)
-{
-    return visit(ctx->program());
-}
-
-// --- Program & Units ---
 std::any FASMCodeGenerator::visitProgramRecursive(CSubset_2205131Parser::ProgramRecursiveContext *ctx)
 {
     visit(ctx->program());
@@ -74,34 +62,61 @@ std::any FASMCodeGenerator::visitUnitFuncDefinition(CSubset_2205131Parser::UnitF
     return visit(ctx->func_definition());
 }
 
-// --- Functions ---
 std::any FASMCodeGenerator::visitFuncDefinitionNoParams(CSubset_2205131Parser::FuncDefinitionNoParamsContext *ctx)
 {
+    visit(ctx->type_specifier());
+    std::string retType = currentVarType;
     std::string funcName = ctx->ID()->getText();
     currentFunctionName = funcName;
 
-    if (!executableSegmentEmitted)
-    {
-        codeStream << "segment readable executable\n";
-        executableSegmentEmitted = true;
-    }
     codeStream << funcName << ":\n";
     codeStream << "\tPUSH EBP\n";
     codeStream << "\tMOV EBP, ESP\n";
 
     nextLocalOffset = -4;
     insideFunction = true;
+    functionHasReturned = false;
+    currentParamCount = 0;
+
+    if (symbolTable.lookUp(funcName) == nullptr)
+    {
+        SymbolInfo *sym = new SymbolInfo(funcName, "FUNCTION", retType);
+        symbolTable.insert(sym);
+    }
 
     symbolTable.enterScope();
     visit(ctx->compound_statement());
     symbolTable.exitScope();
+
+    if (!functionHasReturned)
+    {
+        std::string spareLabel = newLabel();
+        std::string exitLabel = newLabel();
+
+        codeStream << spareLabel << ":\n";
+        codeStream << exitLabel << ":\n";
+        if (currentFunctionName == "main")
+        {
+            int totalLocalBytes = -nextLocalOffset - 4;
+            codeStream << "\tADD ESP, " << totalLocalBytes << "\n";
+            codeStream << "\tPOP EBP\n";
+            codeStream << "\tMOV EAX,1\n";
+            codeStream << "\tXOR EBX, EBX\n";
+            codeStream << "\tINT 0x80\n";
+        }
+        else
+        {
+            codeStream << "\tMOV ESP, EBP\n";
+            codeStream << "\tPOP EBP\n";
+            codeStream << "\tRET\n";
+        }
+    }
 
     insideFunction = false;
 
     return std::any();
 }
 
-// --- Compound Statements ---
 std::any FASMCodeGenerator::visitCompoundWithStatements(CSubset_2205131Parser::CompoundWithStatementsContext *ctx)
 {
     symbolTable.enterScope();
@@ -115,7 +130,6 @@ std::any FASMCodeGenerator::visitCompoundEmpty(CSubset_2205131Parser::CompoundEm
     return std::any();
 }
 
-// --- Declarations ---
 std::any FASMCodeGenerator::visitVariableDeclaration(CSubset_2205131Parser::VariableDeclarationContext *ctx)
 {
     visit(ctx->type_specifier());
@@ -180,7 +194,6 @@ std::any FASMCodeGenerator::visitDeclarationID(CSubset_2205131Parser::Declaratio
     return std::any();
 }
 
-// --- Statements ---
 std::any FASMCodeGenerator::visitStatementsSingle(CSubset_2205131Parser::StatementsSingleContext *ctx)
 {
     return visit(ctx->statement());
@@ -223,6 +236,7 @@ std::any FASMCodeGenerator::visitStatementPrintln(CSubset_2205131Parser::Stateme
 std::any FASMCodeGenerator::visitStatementReturn(CSubset_2205131Parser::StatementReturnContext *ctx)
 {
     emitStatementLabel();
+    functionHasReturned = true;
     visit(ctx->expression()); // Result in EAX
 
     std::string spareLabel = newLabel();
@@ -247,7 +261,10 @@ std::any FASMCodeGenerator::visitStatementReturn(CSubset_2205131Parser::Statemen
     {
         codeStream << "\tMOV ESP, EBP\n";
         codeStream << "\tPOP EBP\n";
-        codeStream << "\tRET\n";
+        if (currentParamCount > 0)
+            codeStream << "\tRET " << (currentParamCount * 4) << "\n";
+        else
+            codeStream << "\tRET\n";
     }
     return std::any();
 }
@@ -262,14 +279,12 @@ std::any FASMCodeGenerator::visitExpressionStatement(CSubset_2205131Parser::Expr
     return visit(ctx->expression());
 }
 
-// --- Variables ---
 std::any FASMCodeGenerator::visitVariableID(CSubset_2205131Parser::VariableIDContext *ctx)
 {
     currentVarName = ctx->ID()->getText();
     return std::any();
 }
 
-// --- Expressions & Assignments ---
 std::any FASMCodeGenerator::visitExpressionLogic(CSubset_2205131Parser::ExpressionLogicContext *ctx)
 {
     return visit(ctx->logic_expression());
@@ -281,8 +296,6 @@ std::any FASMCodeGenerator::visitExpressionAssignment(CSubset_2205131Parser::Exp
 
     visit(ctx->variable());
     codeStream << "\tMOV " << operandFor(currentVarName) << ", EAX\n";
-    codeStream << "\tPUSH EAX\n";
-    codeStream << "\tPOP EAX\n";
     return std::any();
 }
 
@@ -345,8 +358,9 @@ std::any FASMCodeGenerator::visitRelExpressionRelational(CSubset_2205131Parser::
     int line = ctx->getStart()->getLine();
 
     visit(ctx->simple_expression(1));
-    codeStream << "\tMOV EDX, EAX\n";
+    codeStream << "\tPUSH EAX\n";
     visit(ctx->simple_expression(0));
+    codeStream << "\tPOP EDX\n";
     codeStream << "\tCMP EAX, EDX\n";
 
     std::string trueLabel = newLabel();
@@ -532,7 +546,378 @@ std::any FASMCodeGenerator::visitFactorDecrement(CSubset_2205131Parser::FactorDe
     return std::any();
 }
 
-// --- print_number & Optimizer Utilities ---
+// Phase 2
+
+std::any FASMCodeGenerator::visitTypeFloat(CSubset_2205131Parser::TypeFloatContext *ctx)
+{
+    currentVarType = "float";
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitUnitFuncDeclaration(CSubset_2205131Parser::UnitFuncDeclarationContext *ctx)
+{
+    return visit(ctx->func_declaration());
+}
+
+std::any FASMCodeGenerator::visitFuncDeclarationWithParams(CSubset_2205131Parser::FuncDeclarationWithParamsContext *ctx)
+{
+    visit(ctx->type_specifier());
+    std::string retType = currentVarType;
+    std::string funcName = ctx->ID()->getText();
+
+    paramList.clear();
+    visit(ctx->parameter_list());
+
+    if (symbolTable.lookUp(funcName) == nullptr)
+    {
+        SymbolInfo *sym = new SymbolInfo(funcName, "FUNCTION", retType);
+        sym->setParameterList(paramList);
+        symbolTable.insert(sym);
+    }
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitFuncDeclarationNoParams(CSubset_2205131Parser::FuncDeclarationNoParamsContext *ctx)
+{
+    visit(ctx->type_specifier());
+    std::string retType = currentVarType;
+    std::string funcName = ctx->ID()->getText();
+
+    if (symbolTable.lookUp(funcName) == nullptr)
+    {
+        SymbolInfo *sym = new SymbolInfo(funcName, "FUNCTION", retType);
+        symbolTable.insert(sym);
+    }
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitFuncDefinitionWithParams(CSubset_2205131Parser::FuncDefinitionWithParamsContext *ctx)
+{
+    visit(ctx->type_specifier());
+    std::string retType = currentVarType;
+    std::string funcName = ctx->ID()->getText();
+    currentFunctionName = funcName;
+
+    codeStream << funcName << ":\n";
+    codeStream << "\tPUSH EBP\n";
+    codeStream << "\tMOV EBP, ESP\n";
+
+    nextLocalOffset = -4;
+    insideFunction = true;
+    functionHasReturned = false;
+    nextParamOffset = 8;
+
+    paramList.clear();
+    visit(ctx->parameter_list());
+    currentParamCount = paramList.size();
+
+    if (symbolTable.lookUp(funcName) == nullptr)
+    {
+        SymbolInfo *sym = new SymbolInfo(funcName, "FUNCTION", retType);
+        sym->setParameterList(paramList);
+        symbolTable.insert(sym);
+    }
+
+    symbolTable.enterScope();
+    for (const auto &p : paramList)
+    {
+        if (!p.name.empty())
+        {
+            SymbolInfo *sym = new SymbolInfo(p.name, p.type);
+            sym->setLocation(false, nextParamOffset);
+            symbolTable.insert(sym);
+        }
+        nextParamOffset += 4;
+    }
+
+    visit(ctx->compound_statement());
+    symbolTable.exitScope();
+
+    if (!functionHasReturned)
+    {
+        std::string spareLabel = newLabel();
+        std::string exitLabel = newLabel();
+
+        codeStream << spareLabel << ":\n";
+        codeStream << exitLabel << ":\n";
+        if (currentFunctionName == "main")
+        {
+            int totalLocalBytes = -nextLocalOffset - 4;
+            codeStream << "\tADD ESP, " << totalLocalBytes << "\n";
+            codeStream << "\tPOP EBP\n";
+            codeStream << "\tMOV EAX,1\n";
+            codeStream << "\tXOR EBX, EBX\n";
+            codeStream << "\tINT 0x80\n";
+        }
+        else
+        {
+            codeStream << "\tMOV ESP, EBP\n";
+            codeStream << "\tPOP EBP\n";
+            codeStream << "\tRET " << (currentParamCount * 4) << "\n";
+        }
+    }
+
+    insideFunction = false;
+
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitParameterWithID(CSubset_2205131Parser::ParameterWithIDContext *ctx)
+{
+    visit(ctx->type_specifier());
+    paramList.push_back({currentVarType, ctx->ID()->getText()});
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitParameterListWithID(CSubset_2205131Parser::ParameterListWithIDContext *ctx)
+{
+    visit(ctx->parameter_list());
+    visit(ctx->type_specifier());
+    paramList.push_back({currentVarType, ctx->ID()->getText()});
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitParameterWithoutID(CSubset_2205131Parser::ParameterWithoutIDContext *ctx)
+{
+    visit(ctx->type_specifier());
+    paramList.push_back({currentVarType, ""});
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitParameterListWithoutID(CSubset_2205131Parser::ParameterListWithoutIDContext *ctx)
+{
+    visit(ctx->parameter_list());
+    visit(ctx->type_specifier());
+    paramList.push_back({currentVarType, ""});
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitDeclarationArray(CSubset_2205131Parser::DeclarationArrayContext *ctx)
+{
+    std::string varName = ctx->ID()->getText();
+    int size = std::stoi(ctx->CONST_INT()->getText());
+
+    SymbolInfo *sym = new SymbolInfo(varName, currentVarType);
+    sym->setIsArray(true);
+    sym->setArraySize(size);
+
+    if (insideFunction)
+    {
+        sym->setLocation(false, nextLocalOffset);
+        symbolTable.insert(sym);
+        codeStream << "\tSUB ESP, " << (size * 4) << "\n";
+        nextLocalOffset -= size * 4;
+    }
+    else
+    {
+        sym->setLocation(true, 0);
+        symbolTable.insert(sym);
+        codeStream << "\t" << varName << " dd " << size << " DUP (0)\n";
+    }
+
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitDeclarationListArray(CSubset_2205131Parser::DeclarationListArrayContext *ctx)
+{
+    visit(ctx->declaration_list());
+
+    std::string varName = ctx->ID()->getText();
+    int size = std::stoi(ctx->CONST_INT()->getText());
+
+    SymbolInfo *sym = new SymbolInfo(varName, currentVarType);
+    sym->setIsArray(true);
+    sym->setArraySize(size);
+
+    if (insideFunction)
+    {
+        sym->setLocation(false, nextLocalOffset);
+        symbolTable.insert(sym);
+        codeStream << "\tSUB ESP, " << (size * 4) << "\n";
+        nextLocalOffset -= size * 4;
+    }
+    else
+    {
+        sym->setLocation(true, 0);
+        symbolTable.insert(sym);
+        codeStream << "\t" << varName << " dd " << size << " DUP (0)\n";
+    }
+
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitVariableArray(CSubset_2205131Parser::VariableArrayContext *ctx)
+{
+    std::string arrName = ctx->ID()->getText();
+    currentVarName = arrName;
+    int line = ctx->getStart()->getLine();
+
+    SymbolInfo *sym = symbolTable.lookUp(arrName);
+
+    codeStream << "\tPUSH EAX\n";
+    visit(ctx->expression());
+    codeStream << "\tMOV EBX, 4\n";
+    codeStream << "\tMUL EBX\t    ; Line " << line << "\n";
+
+    if (sym != nullptr && !sym->getIsGlobal())
+    {
+        int baseOffset = -(sym->getStackOffset());
+        codeStream << "\tMOV EBX, " << baseOffset << "\n";
+        codeStream << "\tADD EAX, EBX\n";
+        codeStream << "\tMOV ESI, EAX\n";
+        codeStream << "\tNEG ESI\n";
+        currentArrayOperand = "[EBP + ESI]";
+    }
+    else
+    {
+        codeStream << "\tMOV EBX, EAX\n";
+        currentArrayOperand = "[" + arrName + " + EBX]";
+    }
+
+    codeStream << "\tPOP EAX\n";
+    currentVarName = arrName;
+
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitStatementIf(CSubset_2205131Parser::StatementIfContext *ctx)
+{
+    emitStatementLabel();
+    int line = ctx->getStart()->getLine();
+
+    visit(ctx->expression());
+    codeStream << "\tTEST EAX, EAX\t    ; Line " << line << "\n";
+
+    std::string endLabel = newLabel();
+    codeStream << "\tJE " << endLabel << "\n";
+
+    visit(ctx->statement());
+
+    codeStream << endLabel << ":\n";
+
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitStatementIfElse(CSubset_2205131Parser::StatementIfElseContext *ctx)
+{
+    emitStatementLabel();
+    int line = ctx->getStart()->getLine();
+
+    visit(ctx->expression());
+    codeStream << "\tTEST EAX, EAX\t    ; Line " << line << "\n";
+
+    std::string elseLabel = newLabel();
+    std::string endLabel = newLabel();
+    codeStream << "\tJE " << elseLabel << "\n";
+
+    visit(ctx->statement(0));
+    codeStream << "\tJMP " << endLabel << "\n";
+
+    codeStream << elseLabel << ":\n";
+    visit(ctx->statement(1));
+
+    codeStream << endLabel << ":\n";
+
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitStatementWhile(CSubset_2205131Parser::StatementWhileContext *ctx)
+{
+    emitStatementLabel();
+    int line = ctx->getStart()->getLine();
+
+    std::string startLabel = newLabel();
+    std::string endLabel = newLabel();
+
+    codeStream << startLabel << ":\n";
+    visit(ctx->expression());
+    codeStream << "\tTEST EAX, EAX\t    ; Line " << line << "\n";
+    codeStream << "\tJE " << endLabel << "\n";
+
+    visit(ctx->statement());
+
+    codeStream << "\tJMP " << startLabel << "\n";
+    codeStream << endLabel << ":\n";
+
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitStatementFor(CSubset_2205131Parser::StatementForContext *ctx)
+{
+    emitStatementLabel();
+    int line = ctx->getStart()->getLine();
+
+    visit(ctx->expression_statement(0));
+
+    std::string startLabel = newLabel();
+    std::string endLabel = newLabel();
+    codeStream << startLabel << ":\n";
+
+    auto condCtx = ctx->expression_statement(1);
+    bool hasCondition = (dynamic_cast<CSubset_2205131Parser::ExpressionStatementContext *>(condCtx) != nullptr);
+    if (hasCondition)
+    {
+        visit(condCtx);
+        codeStream << "\tTEST EAX, EAX\t    ; Line " << line << "\n";
+        codeStream << "\tJE " << endLabel << "\n";
+    }
+
+    visit(ctx->statement());
+
+    visit(ctx->expression());
+    codeStream << "\tJMP " << startLabel << "\n";
+    codeStream << endLabel << ":\n";
+
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitFactorFunctionCall(CSubset_2205131Parser::FactorFunctionCallContext *ctx)
+{
+    std::string funcName = ctx->ID()->getText();
+    int line = ctx->getStart()->getLine();
+
+    visit(ctx->argument_list());
+    std::vector<CSubset_2205131Parser::Logic_expressionContext *> args = currentArguments;
+
+    for (auto it = args.rbegin(); it != args.rend(); ++it)
+    {
+        visit(*it);
+        codeStream << "\tPUSH EAX\n";
+    }
+
+    codeStream << "\tCALL " << funcName << "\t    ; Line " << line << "\n";
+
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitArgumentListEmpty(CSubset_2205131Parser::ArgumentListEmptyContext *ctx)
+{
+    currentArguments.clear();
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitArgumentList(CSubset_2205131Parser::ArgumentListContext *ctx)
+{
+    currentArguments.clear();
+    visit(ctx->arguments());
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitArgumentsSingle(CSubset_2205131Parser::ArgumentsSingleContext *ctx)
+{
+    currentArguments.push_back(ctx->logic_expression());
+    return std::any();
+}
+
+std::any FASMCodeGenerator::visitArgumentsMultiple(CSubset_2205131Parser::ArgumentsMultipleContext *ctx)
+{
+    visit(ctx->arguments());
+    currentArguments.push_back(ctx->logic_expression());
+    return std::any();
+}
+
+// Helpers
+
 void FASMCodeGenerator::appendPrintNumberProcedure()
 {
     codeStream << R"(
@@ -610,6 +995,69 @@ print_number:
 )";
 }
 
+std::string FASMCodeGenerator::newLabel()
+{
+    return ".L" + std::to_string(labelCounter++);
+}
+
+void FASMCodeGenerator::emitStatementLabel()
+{
+    codeStream << newLabel() << ":\n";
+}
+
+std::string FASMCodeGenerator::operandFor(const std::string &varName)
+{
+    SymbolInfo *sym = symbolTable.lookUp(varName);
+    if (sym != nullptr)
+    {
+        if (sym->getIsArray())
+        {
+            return currentArrayOperand;
+        }
+        if (sym->getIsGlobal())
+        {
+            return "[" + varName + "]";
+        }
+        else
+        {
+            int offset = sym->getStackOffset();
+            if (offset >= 0)
+            {
+                return "[EBP+" + std::to_string(offset) + "]";
+            }
+            else
+            {
+                return "[EBP" + std::to_string(offset) + "]";
+            }
+        }
+    }
+    return "[" + varName + "]";
+}
+
+void FASMCodeGenerator::collectUnits(CSubset_2205131Parser::ProgramContext *ctx, std::vector<CSubset_2205131Parser::UnitContext *> &globalUnits, std::vector<CSubset_2205131Parser::UnitContext *> &functionUnits)
+{
+    if (auto rec = dynamic_cast<CSubset_2205131Parser::ProgramRecursiveContext *>(ctx))
+    {
+        collectUnits(rec->program(), globalUnits, functionUnits);
+
+        auto unit = rec->unit();
+
+        if (dynamic_cast<CSubset_2205131Parser::UnitVarDeclarationContext *>(unit))
+            globalUnits.push_back(unit);
+        else
+            functionUnits.push_back(unit);
+    }
+    else if (auto base = dynamic_cast<CSubset_2205131Parser::ProgramUnitContext *>(ctx))
+    {
+        auto unit = base->unit();
+
+        if (dynamic_cast<CSubset_2205131Parser::UnitVarDeclarationContext *>(unit))
+            globalUnits.push_back(unit);
+        else
+            functionUnits.push_back(unit);
+    }
+}
+
 void FASMCodeGenerator::closeCodeStream()
 {
     if (codeStream.is_open())
@@ -677,6 +1125,8 @@ static ParsedInst parseInstruction(const std::string &rawLine)
 
     return inst;
 }
+
+// Optimization
 
 void FASMCodeGenerator::runPeepholeOptimizer(const std::string &inFilename)
 {

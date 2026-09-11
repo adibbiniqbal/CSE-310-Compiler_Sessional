@@ -7,6 +7,7 @@ shopt -s extglob
 for file in !(*.sh|*.g4|*.cpp|*.h|*.hpp|*.pdf|compile_commands.json); do
     # Only delete if it's a regular file
     if [[ -f "$file" ]]; then
+        echo "Deleting file: $file"
         rm -f "$file"
     fi
 done

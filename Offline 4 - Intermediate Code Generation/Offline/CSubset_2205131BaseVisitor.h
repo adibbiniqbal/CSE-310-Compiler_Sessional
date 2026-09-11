@@ -31,11 +31,43 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitUnitFuncDeclaration(CSubset_2205131Parser::UnitFuncDeclarationContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitUnitFuncDefinition(CSubset_2205131Parser::UnitFuncDefinitionContext *ctx) override {
     return visitChildren(ctx);
   }
 
+  virtual std::any visitFuncDeclarationWithParams(CSubset_2205131Parser::FuncDeclarationWithParamsContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitFuncDeclarationNoParams(CSubset_2205131Parser::FuncDeclarationNoParamsContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitFuncDefinitionWithParams(CSubset_2205131Parser::FuncDefinitionWithParamsContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitFuncDefinitionNoParams(CSubset_2205131Parser::FuncDefinitionNoParamsContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitParameterWithID(CSubset_2205131Parser::ParameterWithIDContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitParameterListWithoutID(CSubset_2205131Parser::ParameterListWithoutIDContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitParameterListWithID(CSubset_2205131Parser::ParameterListWithIDContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitParameterWithoutID(CSubset_2205131Parser::ParameterWithoutIDContext *ctx) override {
     return visitChildren(ctx);
   }
 
@@ -55,11 +87,23 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitTypeFloat(CSubset_2205131Parser::TypeFloatContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitTypeVoid(CSubset_2205131Parser::TypeVoidContext *ctx) override {
     return visitChildren(ctx);
   }
 
+  virtual std::any visitDeclarationListArray(CSubset_2205131Parser::DeclarationListArrayContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitDeclarationListID(CSubset_2205131Parser::DeclarationListIDContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitDeclarationArray(CSubset_2205131Parser::DeclarationArrayContext *ctx) override {
     return visitChildren(ctx);
   }
 
@@ -87,6 +131,22 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitStatementFor(CSubset_2205131Parser::StatementForContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitStatementIf(CSubset_2205131Parser::StatementIfContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitStatementIfElse(CSubset_2205131Parser::StatementIfElseContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitStatementWhile(CSubset_2205131Parser::StatementWhileContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitStatementPrintln(CSubset_2205131Parser::StatementPrintlnContext *ctx) override {
     return visitChildren(ctx);
   }
@@ -104,6 +164,10 @@ public:
   }
 
   virtual std::any visitVariableID(CSubset_2205131Parser::VariableIDContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitVariableArray(CSubset_2205131Parser::VariableArrayContext *ctx) override {
     return visitChildren(ctx);
   }
 
@@ -163,6 +227,10 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitFactorFunctionCall(CSubset_2205131Parser::FactorFunctionCallContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitFactorParenthesized(CSubset_2205131Parser::FactorParenthesizedContext *ctx) override {
     return visitChildren(ctx);
   }
@@ -180,6 +248,22 @@ public:
   }
 
   virtual std::any visitFactorDecrement(CSubset_2205131Parser::FactorDecrementContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitArgumentList(CSubset_2205131Parser::ArgumentListContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitArgumentListEmpty(CSubset_2205131Parser::ArgumentListEmptyContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitArgumentsSingle(CSubset_2205131Parser::ArgumentsSingleContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitArgumentsMultiple(CSubset_2205131Parser::ArgumentsMultipleContext *ctx) override {
     return visitChildren(ctx);
   }
 

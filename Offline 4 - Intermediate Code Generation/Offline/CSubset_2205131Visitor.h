@@ -27,9 +27,25 @@ public:
 
     virtual std::any visitUnitVarDeclaration(CSubset_2205131Parser::UnitVarDeclarationContext *context) = 0;
 
+    virtual std::any visitUnitFuncDeclaration(CSubset_2205131Parser::UnitFuncDeclarationContext *context) = 0;
+
     virtual std::any visitUnitFuncDefinition(CSubset_2205131Parser::UnitFuncDefinitionContext *context) = 0;
 
+    virtual std::any visitFuncDeclarationWithParams(CSubset_2205131Parser::FuncDeclarationWithParamsContext *context) = 0;
+
+    virtual std::any visitFuncDeclarationNoParams(CSubset_2205131Parser::FuncDeclarationNoParamsContext *context) = 0;
+
+    virtual std::any visitFuncDefinitionWithParams(CSubset_2205131Parser::FuncDefinitionWithParamsContext *context) = 0;
+
     virtual std::any visitFuncDefinitionNoParams(CSubset_2205131Parser::FuncDefinitionNoParamsContext *context) = 0;
+
+    virtual std::any visitParameterWithID(CSubset_2205131Parser::ParameterWithIDContext *context) = 0;
+
+    virtual std::any visitParameterListWithoutID(CSubset_2205131Parser::ParameterListWithoutIDContext *context) = 0;
+
+    virtual std::any visitParameterListWithID(CSubset_2205131Parser::ParameterListWithIDContext *context) = 0;
+
+    virtual std::any visitParameterWithoutID(CSubset_2205131Parser::ParameterWithoutIDContext *context) = 0;
 
     virtual std::any visitCompoundWithStatements(CSubset_2205131Parser::CompoundWithStatementsContext *context) = 0;
 
@@ -39,9 +55,15 @@ public:
 
     virtual std::any visitTypeInt(CSubset_2205131Parser::TypeIntContext *context) = 0;
 
+    virtual std::any visitTypeFloat(CSubset_2205131Parser::TypeFloatContext *context) = 0;
+
     virtual std::any visitTypeVoid(CSubset_2205131Parser::TypeVoidContext *context) = 0;
 
+    virtual std::any visitDeclarationListArray(CSubset_2205131Parser::DeclarationListArrayContext *context) = 0;
+
     virtual std::any visitDeclarationListID(CSubset_2205131Parser::DeclarationListIDContext *context) = 0;
+
+    virtual std::any visitDeclarationArray(CSubset_2205131Parser::DeclarationArrayContext *context) = 0;
 
     virtual std::any visitDeclarationID(CSubset_2205131Parser::DeclarationIDContext *context) = 0;
 
@@ -55,6 +77,14 @@ public:
 
     virtual std::any visitStatementCompound(CSubset_2205131Parser::StatementCompoundContext *context) = 0;
 
+    virtual std::any visitStatementFor(CSubset_2205131Parser::StatementForContext *context) = 0;
+
+    virtual std::any visitStatementIf(CSubset_2205131Parser::StatementIfContext *context) = 0;
+
+    virtual std::any visitStatementIfElse(CSubset_2205131Parser::StatementIfElseContext *context) = 0;
+
+    virtual std::any visitStatementWhile(CSubset_2205131Parser::StatementWhileContext *context) = 0;
+
     virtual std::any visitStatementPrintln(CSubset_2205131Parser::StatementPrintlnContext *context) = 0;
 
     virtual std::any visitStatementReturn(CSubset_2205131Parser::StatementReturnContext *context) = 0;
@@ -64,6 +94,8 @@ public:
     virtual std::any visitExpressionStatement(CSubset_2205131Parser::ExpressionStatementContext *context) = 0;
 
     virtual std::any visitVariableID(CSubset_2205131Parser::VariableIDContext *context) = 0;
+
+    virtual std::any visitVariableArray(CSubset_2205131Parser::VariableArrayContext *context) = 0;
 
     virtual std::any visitExpressionLogic(CSubset_2205131Parser::ExpressionLogicContext *context) = 0;
 
@@ -93,6 +125,8 @@ public:
 
     virtual std::any visitFactorVariable(CSubset_2205131Parser::FactorVariableContext *context) = 0;
 
+    virtual std::any visitFactorFunctionCall(CSubset_2205131Parser::FactorFunctionCallContext *context) = 0;
+
     virtual std::any visitFactorParenthesized(CSubset_2205131Parser::FactorParenthesizedContext *context) = 0;
 
     virtual std::any visitFactorInt(CSubset_2205131Parser::FactorIntContext *context) = 0;
@@ -102,6 +136,14 @@ public:
     virtual std::any visitFactorIncrement(CSubset_2205131Parser::FactorIncrementContext *context) = 0;
 
     virtual std::any visitFactorDecrement(CSubset_2205131Parser::FactorDecrementContext *context) = 0;
+
+    virtual std::any visitArgumentList(CSubset_2205131Parser::ArgumentListContext *context) = 0;
+
+    virtual std::any visitArgumentListEmpty(CSubset_2205131Parser::ArgumentListEmptyContext *context) = 0;
+
+    virtual std::any visitArgumentsSingle(CSubset_2205131Parser::ArgumentsSingleContext *context) = 0;
+
+    virtual std::any visitArgumentsMultiple(CSubset_2205131Parser::ArgumentsMultipleContext *context) = 0;
 
 
 };

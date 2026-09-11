@@ -2,13 +2,12 @@
 
 #include "antlr4-runtime.h"
 #include "CSubset_2205131Parser.h"
-#include "CSubset_2205131Visitor.h"
+#include "CSubset_2205131BaseVisitor.h"
 #include "2205131_symbol_table.hpp"
 #include <fstream>
 #include <map>
 #include <string>
 #include <vector>
-
 
 struct ParsedInst
 {
@@ -18,33 +17,36 @@ struct ParsedInst
     std::string src;
 };
 
-
-class FASMCodeGenerator : public CSubset_2205131Visitor {
+class FASMCodeGenerator : public CSubset_2205131BaseVisitor
+{
 private:
     std::ofstream codeStream;
     std::ofstream optStream;
     SymbolTable symbolTable;
 
-
     bool insideFunction;
-    bool executableSegmentEmitted;
     bool printLibraryUsed;
-    int nextLocalOffset;
+    bool functionHasReturned;
     int labelCounter;
+    int currentParamCount;
+    int nextLocalOffset;
+    int nextParamOffset;
     std::string currentFunctionName;
     std::string currentVarType;
     std::string currentVarName;
+    std::string currentArrayOperand;
+    std::vector<Parameter> paramList;
+    std::vector<CSubset_2205131Parser::Logic_expressionContext *> currentArguments;
 
     std::string newLabel();
-
     void emitStatementLabel();
-
-    std::string operandFor(const std::string& varName);
+    std::string operandFor(const std::string &varName);
 
 public:
-    FASMCodeGenerator(const std::string& outFilename, const std::string& optFilename, unsigned int buckets);
+    FASMCodeGenerator(const std::string &outFilename, const std::string &optFilename, unsigned int buckets);
     ~FASMCodeGenerator();
 
+    // Phase 1
     std::any visitStart(CSubset_2205131Parser::StartContext *ctx) override;
     std::any visitProgramRecursive(CSubset_2205131Parser::ProgramRecursiveContext *ctx) override;
     std::any visitProgramUnit(CSubset_2205131Parser::ProgramUnitContext *ctx) override;
@@ -88,8 +90,33 @@ public:
     std::any visitFactorIncrement(CSubset_2205131Parser::FactorIncrementContext *ctx) override;
     std::any visitFactorDecrement(CSubset_2205131Parser::FactorDecrementContext *ctx) override;
 
+    // Phase 2
+    std::any visitUnitFuncDeclaration(CSubset_2205131Parser::UnitFuncDeclarationContext *ctx) override;
+    std::any visitFuncDeclarationWithParams(CSubset_2205131Parser::FuncDeclarationWithParamsContext *ctx) override;
+    std::any visitFuncDeclarationNoParams(CSubset_2205131Parser::FuncDeclarationNoParamsContext *ctx) override;
+    std::any visitFuncDefinitionWithParams(CSubset_2205131Parser::FuncDefinitionWithParamsContext *ctx) override;
+    std::any visitParameterWithID(CSubset_2205131Parser::ParameterWithIDContext *ctx) override;
+    std::any visitParameterListWithID(CSubset_2205131Parser::ParameterListWithIDContext *ctx) override;
+    std::any visitParameterWithoutID(CSubset_2205131Parser::ParameterWithoutIDContext *ctx) override;
+    std::any visitParameterListWithoutID(CSubset_2205131Parser::ParameterListWithoutIDContext *ctx) override;
+    std::any visitDeclarationListArray(CSubset_2205131Parser::DeclarationListArrayContext *ctx) override;
+    std::any visitDeclarationArray(CSubset_2205131Parser::DeclarationArrayContext *ctx) override;
+    std::any visitVariableArray(CSubset_2205131Parser::VariableArrayContext *ctx) override;
+    std::any visitStatementIf(CSubset_2205131Parser::StatementIfContext *ctx) override;
+    std::any visitStatementIfElse(CSubset_2205131Parser::StatementIfElseContext *ctx) override;
+    std::any visitStatementWhile(CSubset_2205131Parser::StatementWhileContext *ctx) override;
+    std::any visitStatementFor(CSubset_2205131Parser::StatementForContext *ctx) override;
+    std::any visitFactorFunctionCall(CSubset_2205131Parser::FactorFunctionCallContext *ctx) override;
+    std::any visitArgumentList(CSubset_2205131Parser::ArgumentListContext *ctx) override;
+    std::any visitArgumentListEmpty(CSubset_2205131Parser::ArgumentListEmptyContext *ctx) override;
+    std::any visitArgumentsSingle(CSubset_2205131Parser::ArgumentsSingleContext *ctx) override;
+    std::any visitArgumentsMultiple(CSubset_2205131Parser::ArgumentsMultipleContext *ctx) override;
+    std::any visitTypeFloat(CSubset_2205131Parser::TypeFloatContext *ctx) override;
+
+    // Optimization & Helpers
     void appendPrintNumberProcedure();
     void closeCodeStream();
-    void runPeepholeOptimizer(const std::string& inFilename);
+    void runPeepholeOptimizer(const std::string &inFilename);
     void finalizeCodeGeneration();
+    void collectUnits(CSubset_2205131Parser::ProgramContext *ctx, std::vector<CSubset_2205131Parser::UnitContext *> &globalUnits, std::vector<CSubset_2205131Parser::UnitContext *> &functionUnits);
 };
