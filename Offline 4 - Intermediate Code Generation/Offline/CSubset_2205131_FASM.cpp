@@ -1141,7 +1141,7 @@ void FASMCodeGenerator::runPeepholeOptimizer(const std::string &inFilename)
     inFile.close();
 
     std::unordered_map<std::string, std::string> labelMap;
-    for (size_t i = 0; i < lines.size(); ++i)
+    for (int i = lines.size() - 1; i >= 0; --i)
     {
         std::string trimmedCur = trimLine(lines[i]);
         bool isCurrentLabel = !trimmedCur.empty() && trimmedCur.back() == ':' && trimmedCur.find(' ') == std::string::npos;
@@ -1161,7 +1161,7 @@ void FASMCodeGenerator::runPeepholeOptimizer(const std::string &inFilename)
         }
     }
 
-    for (size_t i = 0; i < lines.size(); ++i)
+    for (int i = 0; i < lines.size(); ++i)
     {
         std::string trimmedCur = trimLine(lines[i]);
         bool isCurrentLabel = !trimmedCur.empty() && trimmedCur.back() == ':' && trimmedCur.find(' ') == std::string::npos;
